@@ -1,0 +1,7 @@
+
+TPI/trash/
+TPI/temp/
+TPI/token_debug.json
+TPI/tokens.json
+TPI/TOKENS_PARA_POSTMAN.txt
+*.LCK*

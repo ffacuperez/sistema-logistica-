@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: logistica
+          uri: http://ms-logistica:8081
+          predicates: [ Path=/api/logistica/** ]
+          filters: [ StripPrefix=2 ]
+        - id: inventario
+          uri: http://ms-inventario:8082
+          predicates: [ Path=/api/inventario/** ]
+          filters: [ StripPrefix=2 ]
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://keycloak:8084/realms/tpi/protocol/openid-connect/certs
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.springframework.security.oauth2: DEBUG
+    org.springframework.cloud.gateway: DEBUG
+

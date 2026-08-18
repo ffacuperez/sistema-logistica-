@@ -1,0 +1,138 @@
+version: '3.9'
+
+services:
+  # Infraestructura
+  keycloak:
+    image: quay.io/keycloak/keycloak:25.0
+    command: ["start-dev", "--http-port", "8084", "--import-realm"]
+    container_name: keycloak
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+      KC_HTTP_PORT: 8084
+    ports:
+      - "8084:8084"
+    volumes:
+      - ./keycloak/import:/opt/keycloak/data/import
+    networks:
+      - tpi-net
+
+  wiremock:
+    image: wiremock/wiremock:3.9.1
+    container_name: wiremock
+    ports:
+      - "8089:8080"
+    volumes:
+      - ./ops/wiremock/mappings:/home/wiremock/mappings
+    networks:
+      - tpi-net
+
+  # Bases de datos
+  pg-logistica:
+    image: postgres:16
+    container_name: pg-logistica
+    environment:
+      POSTGRES_DB: ms_logistica
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123
+    ports:
+      - "5433:5432"
+    volumes:
+      - logistica_data:/var/lib/postgresql/data
+      - ./database/init-logistica.sql:/docker-entrypoint-initdb.d/init-logistica.sql
+    networks:
+      - tpi-net
+
+  pg-inventario:
+    image: postgres:16
+    container_name: pg-inventario
+    environment:
+      POSTGRES_DB: ms_inventario
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123
+    ports:
+      - "5434:5432"
+    volumes:
+      - inventario_data:/var/lib/postgresql/data
+      - ./database/init-inventario.sql:/docker-entrypoint-initdb.d/init-inventario.sql
+    networks:
+      - tpi-net
+
+  pg-perfiles:
+    image: postgres:16
+    container_name: pg-perfiles
+    environment:
+      POSTGRES_DB: perfiles
+      POSTGRES_USER: perfiles
+      POSTGRES_PASSWORD: perfiles
+    ports:
+      - "5435:5432"
+    volumes:
+      - perfiles_data:/var/lib/postgresql/data
+    networks:
+      - tpi-net
+
+  # Microservicios
+  ms-logistica:
+    build:
+      context: ./ms-logistica
+      dockerfile: Dockerfile
+    container_name: ms-logistica
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://pg-logistica:5432/ms_logistica
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: 123
+      GOOGLE_MAPS_APIKEY: AIzaSyADw2RtNSmGMWuObxWG-69A40dmS0Y1XKU
+      SERVER_PORT: 8081
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://keycloak:8084/realms/tpi
+    depends_on:
+      - pg-logistica
+      - keycloak
+    networks:
+      - tpi-net
+
+  ms-inventario:
+    build:
+      context: ./ms-inventario
+      dockerfile: Dockerfile
+    container_name: ms-inventario
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://pg-inventario:5432/ms_inventario
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: 123
+      SERVER_PORT: 8082
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI: http://keycloak:8084/realms/tpi
+    depends_on:
+      - pg-inventario
+      - keycloak
+    networks:
+      - tpi-net
+
+  gateway:
+    build:
+      context: ./gateway
+      dockerfile: Dockerfile
+    container_name: gateway
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://pg-perfiles:5432/perfiles
+      SPRING_DATASOURCE_USERNAME: perfiles
+      SPRING_DATASOURCE_PASSWORD: perfiles
+      SERVER_PORT: 8080
+    ports:
+      - "9000:8080"
+    depends_on:
+      - keycloak
+      - ms-logistica
+      - ms-inventario
+      - pg-perfiles
+    networks:
+      - tpi-net
+
+networks:
+  tpi-net:
+    driver: bridge
+
+volumes:
+  logistica_data:
+  inventario_data:
+  perfiles_data:

@@ -1,0 +1,73 @@
+{
+  "realm" : "tpi",
+  "users" : [ {
+    "id" : "b1d2d00f-796c-4945-bc9e-0aab77c5a881",
+    "username" : "chofer1",
+    "firstName" : "Facundo",
+    "lastName" : "Perez",
+    "email" : "facuyezio@gmail.com",
+    "emailVerified" : true,
+    "enabled" : true,
+    "createdTimestamp" : 1763247382906,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "9ab72c00-1922-48dd-b406-982507c4fedb",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1763247389875,
+      "secretData" : "{\"value\":\"isEUdDDm6/AbM3MIH+XS+FgYcwCG+C5BgBnydSjjZxQ=\",\"salt\":\"gBhgy3wikbLKpk4pDooPaQ==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "TRANSPORTISTA", "default-roles-tpi" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  }, {
+    "id" : "7e05511d-ce45-46d1-9a7e-9fd7fc40b227",
+    "username" : "cliente1",
+    "firstName" : "Facundo",
+    "lastName" : "Perez",
+    "email" : "facuuperez07@gmail.com",
+    "emailVerified" : true,
+    "enabled" : true,
+    "createdTimestamp" : 1763247361692,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "179108b7-ce59-4d45-a0cd-209f45474f61",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1763247368005,
+      "secretData" : "{\"value\":\"KP1uaArU9P5rZmktSA6aHhFwutuY/BfAmvjQisDcTMg=\",\"salt\":\"RBX4kr+warfq11bmCRGBsA==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "CLIENTE", "default-roles-tpi" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  }, {
+    "id" : "faa9f228-5894-494b-b801-23b8b0df0adc",
+    "username" : "operador1",
+    "firstName" : "Facundo",
+    "lastName" : "Perez",
+    "email" : "facuperez7@hotmail.com",
+    "emailVerified" : true,
+    "enabled" : true,
+    "createdTimestamp" : 1763247316069,
+    "totp" : false,
+    "credentials" : [ {
+      "id" : "103a787b-e02d-4764-96c8-d776e7e2adb0",
+      "type" : "password",
+      "userLabel" : "My password",
+      "createdDate" : 1763247333097,
+      "secretData" : "{\"value\":\"KO3R8XVyD7cACEMou7Z59po6nQBUgu4BCQ7IXWutKPA=\",\"salt\":\"V+kw8k+D3VBerPWq2oSVhA==\",\"additionalParameters\":{}}",
+      "credentialData" : "{\"hashIterations\":5,\"algorithm\":\"argon2\",\"additionalParameters\":{\"hashLength\":[\"32\"],\"memory\":[\"7168\"],\"type\":[\"id\"],\"version\":[\"1.3\"],\"parallelism\":[\"1\"]}}"
+    } ],
+    "disableableCredentialTypes" : [ ],
+    "requiredActions" : [ ],
+    "realmRoles" : [ "ADMIN", "default-roles-tpi" ],
+    "notBefore" : 0,
+    "groups" : [ ]
+  } ]
+}

@@ -1,0 +1,94 @@
+{
+  "realm": "tpi",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": false,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": false,
+  "roles": {
+    "realm": [
+      {
+        "name": "ADMIN",
+        "description": "Administrador del sistema"
+      },
+      {
+        "name": "TRANSPORTISTA",
+        "description": "Transportista"
+      },
+      {
+        "name": "CLIENTE",
+        "description": "Cliente"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "tpi-backend",
+      "enabled": true,
+      "publicClient": false,
+      "serviceAccountsEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "secret": "tpi-secret-2024",
+      "redirectUris": ["*"],
+      "webOrigins": ["*"],
+      "protocol": "openid-connect",
+      "fullScopeAllowed": true,
+      "attributes": {
+        "access.token.lifespan": "3600"
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "enabled": true,
+      "email": "admin@tpi.com",
+      "firstName": "Admin",
+      "lastName": "System",
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["ADMIN"]
+    },
+    {
+      "username": "transportista",
+      "enabled": true,
+      "email": "transportista@tpi.com",
+      "firstName": "Transportista",
+      "lastName": "Usuario",
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "transportista",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["TRANSPORTISTA"]
+    },
+    {
+      "username": "cliente",
+      "enabled": true,
+      "email": "cliente@tpi.com",
+      "firstName": "Cliente",
+      "lastName": "Usuario",
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "cliente",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["CLIENTE"]
+    }
+  ]
+}
